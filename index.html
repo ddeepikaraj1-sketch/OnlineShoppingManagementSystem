@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopifya - Indian Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-strip"><span>Free delivery on orders above Rs. 999</span><button id="closeTopStrip" aria-label="Close offer">&times;</button></div>
+
+  <header class="market-header">
+    <a class="brand" href="#home" aria-label="Shopifya home">
+      <span class="brand-mark">S</span><span>Shopifya</span>
+    </a>
+    <form class="header-search" id="headerSearchForm" role="search">
+      <span aria-hidden="true">&#128269;</span>
+      <input id="searchInput" type="search" placeholder="Search products, categories and more" aria-label="Search products" autocomplete="off">
+      <button id="searchSubmitButton" type="submit" aria-label="Submit search">&rarr;</button>
+    </form>
+    <nav class="header-actions" aria-label="Account and cart">
+      <button class="header-action" id="wishlistButton" type="button"><span>&#9825;</span><small>Wishlist</small><b id="wishlistCount">0</b></button>
+      <button class="header-action" id="accountButton" type="button"><span>&#128100;</span><small id="accountLabel">Account</small></button>
+      <button class="header-action cart-action" id="cartButton" type="button"><span>&#128722;</span><small>Cart</small><b id="cartCount">0</b></button>
+    </nav>
+  </header>
+
+  <nav class="category-row" id="categories" aria-label="Shop categories">
+    <button class="category-tile active" data-category="All"><img src="images/category-all.jpg" alt=""><small>All</small></button>
+    <button class="category-tile" data-category="Mobiles"><img src="images/phone.jpg" alt=""><small>Mobiles</small></button>
+    <button class="category-tile" data-category="Fashion"><img src="images/shirt.jpg" alt=""><small>Fashion</small></button>
+    <button class="category-tile" data-category="Home"><img src="images/table-lamp.jpg" alt=""><small>Home</small></button>
+    <button class="category-tile" data-category="Beauty"><img src="images/face-cream.jpg" alt=""><small>Beauty</small></button>
+    <button class="category-tile" data-category="Electronics"><img src="images/headphones.jpg" alt=""><small>Electronics</small></button>
+    <button class="category-tile" data-category="Women"><img src="images/women.jpg" alt=""><small>Women</small></button>
+    <button class="category-tile" data-category="Men"><img src="images/men.jpg" alt=""><small>Men</small></button>
+    <button class="category-tile" data-category="Dresses"><img src="images/dress.jpg" alt=""><small>Dresses</small></button>
+    <button class="category-tile" data-category="Footwear"><img src="images/footwear.jpg" alt=""><small>Footwear</small></button>
+    <button class="category-tile" data-category="Accessories"><img src="images/accessories.jpg" alt=""><small>Accessories</small></button>
+    <button class="category-tile" data-category="Home Decor"><img src="images/home-decor.jpg" alt=""><small>Home Decor</small></button>
+    <button class="category-tile" data-category="Furniture"><img src="images/furniture.jpg" alt=""><small>Furniture</small></button>
+    <button class="category-tile" data-category="Kids"><img src="images/kids.jpg" alt=""><small>Kids</small></button>
+    <button class="category-tile" data-category="Handbags"><img src="images/handbags.jpg" alt=""><small>Handbags</small></button>
+  </nav>
+
+  <main id="home">
+    <section class="offer-banner" id="offerBanner" aria-label="Offers">
+      <div class="offer-slide active">
+        <div><span>FESTIVE EDIT</span><h1>Biggest style days</h1><p>Up to 60% off on fresh picks</p><a href="#shop" data-category="Fashion">Shop now</a></div>
+        <div class="offer-art" aria-hidden="true">&#128717;</div>
+      </div>
+      <div class="offer-slide">
+        <div><span>NEW TECH</span><h1>Upgrade your everyday</h1><p>Smart deals with extra savings</p><a href="#shop" data-category="Electronics">Shop now</a></div>
+        <div class="offer-art" aria-hidden="true">&#128241;</div>
+      </div>
+      <div class="offer-slide">
+        <div><span>BEAUTY WEEK</span><h1>Glow, your way</h1><p>Self-care favourites from Rs. 499</p><a href="#shop" data-category="Beauty">Shop now</a></div>
+        <div class="offer-art" aria-hidden="true">&#10024;</div>
+      </div>
+      <div class="banner-dots" id="bannerDots"></div>
+    </section>
+
+    <section class="home-category-tiles" id="homeCategoryTiles" aria-label="Browse categories"></section>
+
+    <section class="shop-layout" id="shop">
+      <aside class="filters" id="filters">
+        <div class="filter-head"><strong>Filters</strong><button id="clearFilters" type="button">Clear all</button></div>
+        <fieldset>
+          <legend>Price</legend>
+          <label><input type="radio" name="price" value="all" checked> All prices</label>
+          <label><input type="radio" name="price" value="under1000"> Under Rs. 1,000</label>
+          <label><input type="radio" name="price" value="1000to2000"> Rs. 1,000 - Rs. 2,000</label>
+          <label><input type="radio" name="price" value="above2000"> Above Rs. 2,000</label>
+        </fieldset>
+        <fieldset>
+          <legend>Customer rating</legend>
+          <label><input type="radio" name="rating" value="0" checked> All ratings</label>
+          <label><input type="radio" name="rating" value="4"> 4 stars &amp; above</label>
+          <label><input type="radio" name="rating" value="3"> 3 stars &amp; above</label>
+        </fieldset>
+      </aside>
+
+      <div class="catalog">
+        <div class="catalog-toolbar">
+          <div><span class="eyebrow">CURATED FOR YOU</span><h2 id="catalogTitle">Popular picks</h2></div>
+          <div class="toolbar-actions">
+            <button class="mobile-filter-button" id="mobileFilterButton" type="button">&#9776; Filters</button>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" hidden>
+      <div class="section-heading"><div><span class="eyebrow">ADMIN ONLY</span><h2>Store dashboard</h2></div></div>
+      <div class="admin-stats">
+        <article><strong id="adminProductCount">0</strong><span>Products</span></article>
+        <article><strong id="adminCustomerCount">0</strong><span>Customers</span></article>
+        <article><strong id="adminCartCount">0</strong><span>Cart items</span></article>
+      </div>
+      <div class="admin-management">
+        <h3>Products</h3><div class="admin-product-list" id="adminProductList"></div>
+        <h3>Order history</h3><div class="admin-order-list" id="adminOrderList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark">S</span><span>Shopifya</span></a>
+    <p>Thoughtful shopping for everyday India.</p>
+    <p>&copy; 2026 Shopifya</p>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head"><h2>My Cart</h2><button id="closeCart" aria-label="Close cart">&times;</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div><span>Subtotal</span><strong id="cartTotal">Rs. 0</strong></div><button id="checkoutButton" type="button">Proceed to checkout</button></div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="toast" id="toast">Added to cart</div>
+
+  <div class="overlay" id="productOverlay" aria-hidden="true">
+    <article class="product-page" role="dialog" aria-modal="true" aria-labelledby="productPageName">
+      <button class="product-back" id="backFromProduct" type="button" aria-label="Back to products">&larr; Back</button>
+      <button class="modal-close" id="closeProduct" aria-label="Close product">&times;</button>
+      <div class="product-page-gallery"><img id="productPageImage" src="" alt=""><span id="productPageBadge"></span></div>
+      <div class="product-page-info">
+        <span class="eyebrow" id="productPageCategory"></span>
+        <h1 id="productPageName"></h1>
+        <div class="page-rating" id="productPageRating"></div>
+        <div class="page-price"><strong id="productPagePrice"></strong><del id="productPageMrp"></del><span id="productPageDiscount"></span></div>
+        <div class="stock-status" id="productPageStock"></div>
+        <p id="productPageDescription"></p>
+        <div class="size-section" id="productSizeSection" hidden>
+          <span>Select size</span>
+          <div class="size-options" id="productSizeOptions"></div>
+        </div>
+        <div class="detail-quantity">
+          <span>Quantity</span>
+          <div>
+            <button id="detailQuantityMinus" type="button" aria-label="Decrease quantity">-</button>
+            <strong id="detailQuantity">1</strong>
+            <button id="detailQuantityPlus" type="button" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button id="productWishlist" type="button">Wishlist</button>
+          <button class="add-cart" id="productAddCart" type="button">Add to Cart</button>
+          <button class="buy-now" id="buyNowButton" type="button">Buy Now</button>
+        </div>
+        <section class="reviews-section" id="reviewsSection">
+          <div class="reviews-heading"><h3>Customer reviews</h3><strong id="reviewAverage">0.0 &#9733;</strong></div>
+          <div class="review-list" id="reviewList"></div>
+          <form class="review-form" id="reviewForm">
+            <strong>Write a review</strong>
+            <div class="star-input" aria-label="Choose star rating">
+              <label><input type="radio" name="reviewRating" value="5" required><span>&#9733;</span></label>
+              <label><input type="radio" name="reviewRating" value="4"><span>&#9733;</span></label>
+              <label><input type="radio" name="reviewRating" value="3"><span>&#9733;</span></label>
+              <label><input type="radio" name="reviewRating" value="2"><span>&#9733;</span></label>
+              <label><input type="radio" name="reviewRating" value="1"><span>&#9733;</span></label>
+            </div>
+            <textarea id="reviewText" rows="3" placeholder="Share your experience..." required></textarea>
+            <button type="submit">Post review</button>
+          </form>
+        </section>
+        <section class="similar-products" id="similarProductsSection">
+          <h3>Similar products</h3>
+          <div class="similar-grid" id="similarProductsGrid"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div class="overlay" id="accountOverlay" aria-hidden="true">
+    <div class="account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal-close" id="closeAccount" aria-label="Close account">&times;</button>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="loginTab" data-auth-mode="login">Login</button>
+        <button class="auth-tab" id="signupTab" data-auth-mode="signup">Sign up</button>
+      </div>
+      <form id="authForm">
+        <h2 id="accountTitle">Welcome back</h2>
+        <label class="form-field" id="nameField" hidden><span>Name</span><input id="authName" type="text"></label>
+        <label class="form-field"><span>Email</span><input id="authEmail" type="email" required></label>
+        <label class="form-field"><span>Password</span><input id="authPassword" type="password" minlength="4" required></label>
+        <label class="form-field" id="roleField" hidden><span>Role</span><select id="authRole"><option value="customer">Customer</option><option value="admin">Admin</option></select></label>
+        <p class="auth-error" id="authError" role="alert"></p>
+        <button class="primary-form-button" id="authSubmit" type="submit">Login</button>
+      </form>
+      <div class="account-links" id="accountLinks" hidden>
+        <button id="myOrdersButton" type="button">My Orders <span>&rarr;</span></button>
+        <button id="adminButton" type="button" hidden>Admin Dashboard <span>&rarr;</span></button>
+        <button id="logoutButton" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ordersOverlay" aria-hidden="true">
+    <div class="orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <button class="modal-close" id="closeOrders" aria-label="Close orders">&times;</button>
+      <h2 id="ordersTitle">My Orders</h2>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="checkoutOverlay" aria-hidden="true">
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" id="closeCheckout" aria-label="Close checkout">&times;</button>
+      <div class="checkout-progress"><span class="active">Address</span><span>Payment</span><span>Confirmation</span></div>
+      <form id="addressForm" class="checkout-step active">
+        <h2 id="checkoutTitle">Delivery address</h2>
+        <div class="address-grid">
+          <label class="form-field"><span>Full name</span><input id="addressName" required></label>
+          <label class="form-field"><span>Phone</span><input id="addressPhone" type="tel" pattern="[0-9]{10}" required></label>
+          <label class="form-field full"><span>Address</span><textarea id="addressLine" required></textarea></label>
+          <label class="form-field"><span>City</span><input id="addressCity" required></label>
+          <label class="form-field"><span>PIN code</span><input id="addressPin" type="text" pattern="[0-9]{6}" required></label>
+        </div>
+        <button class="primary-form-button" type="submit">Continue to payment</button>
+      </form>
+      <form id="paymentForm" class="checkout-step">
+        <h2>Payment</h2>
+        <div class="coupon-box">
+          <label for="couponCode">Coupon code</label>
+          <div><input id="couponCode" type="text" placeholder="Try SHOP10 or SAVE500"><button id="applyCoupon" type="button">Apply</button></div>
+          <p id="couponMessage" role="status"></p>
+        </div>
+        <div class="checkout-totals">
+          <div><span>Subtotal</span><strong id="checkoutSubtotal">Rs. 0</strong></div>
+          <div class="discount-line"><span>Coupon discount</span><strong id="checkoutDiscount">- Rs. 0</strong></div>
+          <div class="payable-line"><span>Payable</span><strong id="checkoutPayable">Rs. 0</strong></div>
+        </div>
+        <div class="payment-options">
+          <label><input type="radio" name="payment" value="COD" checked><span><b>Cash on Delivery</b><small>Pay at your door</small></span></label>
+          <label><input type="radio" name="payment" value="UPI"><span><b>UPI</b><small>Scan QR or open a UPI app</small></span></label>
+        </div>
+        <div class="upi-payment" id="upiPayment" hidden>
+          <img id="upiQrImage" src="images/upi-qr.jpg" alt="UPI payment QR code">
+          <a id="upiAppLink" href="upi://pay?pa=MYUPIID&pn=Shopifya&cu=INR">Pay with UPI app</a>
+        </div>
+        <button class="primary-form-button" type="submit">Place demo order</button>
+      </form>
+      <div id="confirmationStep" class="checkout-step confirmation">
+        <span class="confirmation-icon">&#10003;</span><h2>Order confirmed!</h2><p id="confirmationText"></p><button id="sendWhatsAppOrder" class="whatsapp-order-button" type="button">&#128172; Send order on WhatsApp</button><button id="finishCheckout" class="primary-form-button" type="button">View My Orders</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-edit-overlay" id="productEditOverlay" aria-hidden="true">
+    <div class="product-edit-modal" role="dialog" aria-modal="true" aria-labelledby="productEditTitle">
+      <button class="product-edit-close" id="closeProductEdit" aria-label="Close editor">&times;</button>
+      <form id="productEditForm">
+        <h2 id="productEditTitle">Edit product</h2>
+        <input type="hidden" id="editProductId">
+        <label class="form-field"><span>Name</span><input id="editProductName" required></label>
+        <label class="form-field"><span>Category</span><select id="editProductCategory"><option>Mobiles</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Electronics</option><option>Accessories</option><option>Women</option><option>Men</option><option>Dresses</option><option>Footwear</option><option>Handbags</option><option>Home Decor</option><option>Furniture</option><option>Kids</option></select></label>
+        <label class="form-field"><span>Price</span><input id="editProductPrice" type="number" min="1" required></label>
+        <label class="form-field"><span>MRP</span><input id="editProductMrp" type="number" min="1" required></label>
+        <label class="form-field"><span>Rating</span><input id="editProductRating" type="number" min="1" max="5" step="0.1" required></label>
+        <label class="form-field"><span>Stock</span><input id="editProductStock" type="number" min="0" required></label>
+        <label class="form-field"><span>Image path</span><input id="editProductImage" required></label>
+        <label class="form-field"><span>Badge</span><input id="editProductBadge"></label>
+        <label class="form-field"><span>Description</span><textarea id="editProductDescription" rows="3" required></textarea></label>
+        <button class="primary-form-button" type="submit">Save changes</button>
+      </form>
+    </div>
+  </div>
+
+  <button class="assistant-launcher" id="assistantLauncher" type="button" aria-label="Open shopping assistant"><span>&#128172;</span><small>Shop Assistant</small></button>
+  <aside class="assistant-panel" id="assistantPanel" aria-hidden="true">
+    <div class="assistant-head"><div><strong>Shop Assistant</strong><small>Product suggestions</small></div><button id="closeAssistant" type="button" aria-label="Close assistant">&times;</button></div>
+    <div class="assistant-messages" id="assistantMessages">
+      <div class="assistant-message bot">Tell me a category and budget, for example: <b>Fashion under 2000</b></div>
+    </div>
+    <form class="assistant-form" id="assistantForm"><input id="assistantInput" type="text" placeholder="Try Beauty under 1000" autocomplete="off"><button type="submit" aria-label="Send message">&rarr;</button></form>
+  </aside>
+
+  <script src="script.js?v=matched130"></script>
+</body>
+</html>
